@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Жюри · Taldyk Alumni Logo Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1B1D28;--bg2:#222533;--surface:#262938;--surface2:#2E3243;--line:rgba(255,255,255,.09);--text:#F5F5F7;--muted:#A4A7B6;--lime:#C8F135;--coral:#FF6E5A;--navy:#14172A;--r:24px;--sans:'Onest',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 50% -8%,rgba(139,108,255,.14),transparent 70%),radial-gradient(700px 500px at 0% 60%,rgba(200,241,53,.05),transparent 70%)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px;position:relative}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+em{font-family:var(--serif);font-style:italic;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,opacity .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-lime{background:var(--lime);color:var(--navy)}
+.btn-lime:not(:disabled):hover{box-shadow:0 10px 30px rgba(200,241,53,.3)}
+.btn-ghost{border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.field{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font-size:16px;outline:none;transition:.2s}
+.field:focus{border-color:var(--lime)}
+.err-t{color:var(--coral);font-size:14px;min-height:20px;margin-top:8px}
+
+/* gate */
+.gate{min-height:100vh;display:grid;place-items:center;padding:24px;position:relative}
+.gate-box{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:34px;text-align:center}
+.mark{width:58px;height:58px;border-radius:18px;background:var(--lime);color:var(--navy);display:grid;place-items:center;margin:0 auto 18px;font-weight:800}
+.gate h1{font-size:28px;letter-spacing:-.03em;line-height:1.1}
+.gate p{color:var(--muted);margin:10px 0 24px;font-size:15px}
+.gate form{display:grid;gap:12px}
+.loading{display:none;color:var(--muted);font-size:14px;margin-top:14px}
+.loading.on{display:block}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--lime);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* app */
+#app{display:none;padding-bottom:180px}
+header{position:sticky;top:0;z-index:30;background:rgba(27,29,40,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:17px}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:12px;letter-spacing:0}
+.intro{padding:54px 0 30px}
+.intro h2{font-size:clamp(34px,5vw,60px);line-height:1;letter-spacing:-.04em}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start;font-size:15px;color:#D5D6DF}
+.rule b{flex:none;width:30px;height:30px;border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-size:14px}
+.pts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pts span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.pts span b{color:var(--text)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.work{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s}
+.work.has{border-color:rgba(200,241,53,.5)}
+.stage{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;cursor:zoom-in;overflow:hidden}
+.stage.dark{background:#14172A}
+.stage img{max-width:84%;max-height:84%;object-fit:contain;transition:transform .5s cubic-bezier(.2,.9,.25,1)}
+.stage:hover img{transform:scale(1.04)}
+.num{position:absolute;left:14px;top:14px;background:rgba(20,23,42,.88);color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.place{position:absolute;right:14px;top:14px;background:var(--lime);color:var(--navy);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;display:none}
+.place.on{display:block;animation:pop .4s cubic-bezier(.2,.9,.25,1.4)}
+@keyframes pop{from{transform:scale(.6)}to{transform:none}}
+.wbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px;flex:1}
+.vars{display:flex;gap:8px;flex-wrap:wrap}
+.vtab{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:12px;border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);transition:.2s}
+.vtab i{width:32px;height:32px;border-radius:8px;background:#fff center/80% no-repeat;flex:none}
+.vtab.dark i{background-color:#14172A}
+.vtab.on{border-color:var(--text);color:var(--text)}
+.vtab.picked{border-color:var(--lime);color:var(--lime)}
+.desc{color:var(--muted);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.wact{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.wact .btn{padding:10px 16px;font-size:14px}
+.pick.on{background:var(--surface2);color:var(--lime);border:1px solid var(--lime)}
+
+/* ballot */
+.ballot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(27,29,40,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.ballot .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
+.slots{display:flex;gap:10px;flex:1;overflow-x:auto;padding-bottom:2px}
+.slot{flex:none;width:158px;height:84px;border-radius:16px;border:1px dashed rgba(255,255,255,.2);position:relative;display:flex;align-items:center;gap:8px;padding:8px;font-size:12px;color:var(--muted)}
+.slot .p{position:absolute;left:-6px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--text)}
+.slot.full{border-style:solid;border-color:rgba(200,241,53,.45);color:var(--text)}
+.slot.full .p{background:var(--lime);color:var(--navy);border:0}
+.slot img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;flex:none}
+.slot img.dark{background:#14172A}
+.slot .ctl{display:flex;flex-direction:column;gap:2px;margin-left:auto}
+.slot .ctl button{width:22px;height:20px;border-radius:6px;background:rgba(255,255,255,.07);font-size:11px;line-height:1}
+.slot .ctl button:hover{background:rgba(255,255,255,.16)}
+.slot b{font-size:13px;white-space:nowrap}
+.slots{padding-top:10px;padding-left:8px}
+.bmeta{flex:none;text-align:right}
+.bmeta small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,11,18,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
+.modal.show{display:flex}
+.mbox{background:var(--bg2);border:1px solid var(--line);border-radius:26px;width:100%;max-width:1060px;max-height:92vh;overflow:auto;position:relative}
+.mclose{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);font-size:18px;z-index:2}
+.mclose:hover{background:rgba(255,255,255,.16)}
+.mhead{padding:26px 28px 0}
+.mhead h3{font-size:30px;letter-spacing:-.03em}
+.mhead p{color:#D5D6DF;margin-top:10px;font-size:15px;max-width:820px;white-space:pre-line}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;padding:22px 28px}
+.bigv{border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.bigv .stage{cursor:default}
+.bigv .stage img{max-width:88%;max-height:88%}
+.bigv .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--surface)}
+.gal{padding:0 28px 28px}
+.gal h4{margin:6px 0 12px;font-size:16px;color:var(--muted);font-weight:600}
+.gal .gi{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gal img{width:100%;border-radius:14px;background:#fff;display:block;cursor:zoom-in}
+#pdfPages canvas{width:100%;height:auto;border-radius:12px;display:block;margin-bottom:12px;background:#fff}
+.lb{position:fixed;inset:0;z-index:80;background:rgba(5,6,10,.92);display:none;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+.lb.show{display:flex}
+.lb img{max-width:100%;max-height:100%;border-radius:12px;background:#fff}
+
+.sub{max-width:460px}
+.sub .mhead p{white-space:normal}
+.sub form{display:grid;gap:12px;padding:20px 28px 28px}
+.sumlist{display:grid;gap:8px;padding:16px 28px 0}
+.sumlist div{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:14px;padding:8px 12px;font-size:14px}
+.sumlist img{width:40px;height:40px;object-fit:contain;background:#fff;border-radius:8px;padding:3px}
+.sumlist img.dark{background:#14172A}
+.sumlist b{width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--navy);display:grid;place-items:center;font-size:12px;flex:none}
+.sumlist span{margin-left:auto;color:var(--muted);font-size:13px}
+.done{text-align:center;padding:40px 30px}
+.done .mark{width:70px;height:70px;font-size:32px}
+
+.toast{position:fixed;left:50%;bottom:120px;z-index:90;transform:translate(-50%,40px);opacity:0;background:#fff;color:var(--navy);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.35s;pointer-events:none;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.toast.show{transform:translate(-50%,0);opacity:1}
+
+@media (max-width:980px){.grid{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .wrap{padding:0 14px}.grid{grid-template-columns:1fr}
+  .ballot .wrap{flex-direction:column;align-items:stretch;gap:10px}
+  .bmeta{display:flex;align-items:center;justify-content:space-between;text-align:left}
+  .bmeta small{margin:0}
+  .slot{width:146px;height:74px}.slot img{width:48px;height:48px}
+  #app{padding-bottom:220px}
+  .mhead,.big,.gal,.sub form,.sumlist{padding-left:18px;padding-right:18px}
+}
+</style>
+</head>
+<body>
+
+<section class="gate" id="gate">
+  <div class="gate-box">
+    <div class="mark">TA</div>
+    <h1>Голосование <em>жюри</em></h1>
+    <p>Taldyk Alumni · Logo Challenge 2026.<br>Введи код, который прислали организаторы.</p>
+    <form id="gateForm">
+      <input class="field" id="code" placeholder="Код жюри" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button class="btn btn-lime" type="submit">Войти</button>
+    </form>
+    <div class="err-t" id="gateErr"></div>
+    <div class="loading" id="gateLoad"><span class="spin"></span>Загружаем работы, это займёт несколько секунд...</div>
+  </div>
+</section>
+
+<div id="app">
+  <header><div class="wrap">
+    <div class="brand">Taldyk Alumni<small>Голосование жюри · анонимные работы</small></div>
+    <button class="btn btn-ghost" id="logout" style="padding:9px 16px;font-size:13px">Выйти</button>
+  </div></header>
+
+  <div class="wrap">
+    <div class="intro">
+      <span class="mono" style="color:var(--lime)">Logo Challenge 2026</span>
+      <h2 style="margin-top:12px">Выбери <em>топ-5</em> логотипов</h2>
+      <div class="rules">
+        <div class="rule"><b>1</b>Работы анонимные: имён и годов выпуска нет. Нажми на логотип, чтобы открыть все варианты, описание и мокапы.</div>
+        <div class="rule"><b>2</b>Голосуешь за конкретный вариант: у некоторых работ их несколько (A, B, C). Выбери 5 лучших.</div>
+        <div class="rule"><b>3</b>Порядок важен: первый выбранный займёт 1 место. Места можно менять стрелками внизу.</div>
+      </div>
+      <div class="pts"><span><b>1 место</b> 5 баллов</span><span><b>2</b> 4</span><span><b>3</b> 3</span><span><b>4</b> 2</span><span><b>5</b> 1</span><span>Голос можно изменить: отправь заново с тем же телефоном</span></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="ballot"><div class="wrap">
+    <div class="slots" id="slots"></div>
+    <div class="bmeta"><small id="bcount">Выбрано 0 из 5</small><button class="btn btn-lime" id="send" disabled>Отправить голос</button></div>
+  </div></div>
+</div>
+
+<div class="modal" id="mWork"><div class="mbox"><button class="mclose" data-close>✕</button><div id="mWorkBody"></div></div></div>
+<div class="modal" id="mSend"><div class="mbox sub"><button class="mclose" data-close>✕</button><div id="mSendBody"></div></div></div>
+<div class="lb" id="lb"><img id="lbImg" alt=""></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+(() => {
+const API = 'https://script.google.com/macros/s/AKfycbxLEflcvgmCFZbM9wiaSnfmd1VLx-8MW50Aga98Hn0x_KH_5t68vWH51tknll6rTgVoUw/exec';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let CODE = '', DATA = null, picks = [], cur = {};
+const VAR = {};
+const ss = { get(k){ try{ return sessionStorage.getItem(k) }catch(e){ return null } }, set(k,v){ try{ sessionStorage.setItem(k,v) }catch(e){} }, del(k){ try{ sessionStorage.removeItem(k) }catch(e){} } };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+async function api(body){
+  const r = await fetch(API, { method:'POST', body: JSON.stringify(body) });
+  return r.json();
+}
+function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('show'); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2600); }
+
+/* ---------- gate ---------- */
+async function enter(code){
+  $('#gateErr').textContent=''; $('#gateLoad').classList.add('on');
+  try{
+    const j = await api({ action:'works', code });
+    if(!j.ok){ $('#gateErr').textContent = j.error==='bad_code' ? 'Неверный код' : 'Ошибка, попробуй ещё раз'; ss.del('jury_code'); return; }
+    CODE = code; ss.set('jury_code', code); DATA = j;
+    j.works.forEach(w => w.variants.forEach(v => VAR[v.id] = { ...v, work:w.n }));
+    try{ picks = JSON.parse(ss.get('jury_picks')||'[]').filter(id => VAR[id]); }catch(e){ picks=[]; }
+    $('#gate').style.display='none'; $('#app').style.display='block';
+    render(); renderBallot();
+    if(!j.open) toast('Голосование закрыто');
+  }catch(e){ $('#gateErr').textContent='Нет связи с сервером. Проверь интернет.'; }
+  finally{ $('#gateLoad').classList.remove('on'); }
+}
+$('#gateForm').addEventListener('submit', e => { e.preventDefault(); enter($('#code').value.trim()); });
+$('#logout').addEventListener('click', () => { ss.del('jury_code'); location.reload(); });
+if(ss.get('jury_code')){ $('#code').value = ss.get('jury_code'); enter(ss.get('jury_code')); }
+
+/* ---------- grid ---------- */
+const img = id => DATA.images[id];
+function render(){
+  $('#grid').innerHTML = DATA.works.map(w => {
+    const v = VAR[cur[w.n] || w.variants[0].id];
+    return `<article class="work" data-w="${w.n}">
+      <div class="stage ${v.bg==='dark'?'dark':''}" data-open="${w.n}">
+        <img src="${img(v.id)}" alt="Работа ${w.n}" loading="lazy">
+        <span class="num">Работа ${w.n}${w.variants.length>1?' · '+v.label:''}</span>
+        <span class="place" data-place></span>
+      </div>
+      <div class="wbody">
+        ${w.variants.length>1?`<div class="vars">${w.variants.map(x=>`<button class="vtab ${x.bg==='dark'?'dark':''}" data-v="${x.id}"><i style="background-image:url('${img(x.id)}')"></i>Вариант ${x.label}</button>`).join('')}</div>`:''}
+        <p class="desc">${esc(w.desc)}</p>
+        <div class="wact">
+          <button class="btn btn-lime pick" data-pick>Выбрать</button>
+          <button class="btn btn-ghost" data-open="${w.n}">Подробнее${w.gallery.length||w.pdf?' · '+(w.gallery.length+(w.pdf?1:0))+' доп.':''}</button>
+        </div>
+      </div></article>`;
+  }).join('');
+  syncCards();
+}
+function syncCards(){
+  DATA.works.forEach(w => {
+    const el = document.querySelector(`.work[data-w="${w.n}"]`); if(!el) return;
+    const vid = cur[w.n] || w.variants[0].id, v = VAR[vid];
+    el.querySelector('.stage').className = 'stage'+(v.bg==='dark'?' dark':'');
+    el.querySelector('.stage img').src = img(vid);
+    el.querySelector('.num').textContent = 'Работа '+w.n+(w.variants.length>1?' · '+v.label:'');
+    el.querySelectorAll('.vtab').forEach(t => { t.classList.toggle('on', t.dataset.v===vid); t.classList.toggle('picked', picks.includes(t.dataset.v)); });
+    const pos = picks.indexOf(vid), pl = el.querySelector('[data-place]');
+    pl.textContent = pos>=0 ? (pos+1)+' место' : ''; pl.classList.toggle('on', pos>=0);
+    const btn = el.querySelector('[data-pick]');
+    btn.classList.toggle('on', pos>=0);
+    btn.textContent = pos>=0 ? '✓ В топе · убрать' : (w.variants.length>1 ? 'Выбрать вариант '+v.label : 'Выбрать');
+    el.classList.toggle('has', w.variants.some(x => picks.includes(x.id)));
+  });
+}
+$('#grid').addEventListener('click', e => {
+  const card = e.target.closest('.work'); if(!card) return; const n = card.dataset.w;
+  const t = e.target.closest('.vtab'); if(t){ cur[n] = t.dataset.v; syncCards(); return; }
+  if(e.target.closest('[data-pick]')){ toggle(cur[n] || DATA.works.find(w=>w.n===n).variants[0].id); return; }
+  const o = e.target.closest('[data-open]'); if(o) openWork(n, cur[n]);
+});
+function toggle(id){
+  const i = picks.indexOf(id);
+  if(i>=0) picks.splice(i,1);
+  else { if(picks.length>=5){ toast('Уже выбрано 5. Убери один, чтобы добавить другой'); return; } picks.push(id); toast(`Работа ${VAR[id].work}${variantsOf(id)>1?' · '+VAR[id].label:''} на ${picks.length} месте`); }
+  save(); syncCards(); renderBallot(); if($('#mWork').classList.contains('show')) syncModal();
+}
+const variantsOf = id => DATA.works.find(w=>w.n===VAR[id].work).variants.length;
+const save = () => ss.set('jury_picks', JSON.stringify(picks));
+
+/* ---------- ballot ---------- */
+function renderBallot(){
+  $('#slots').innerHTML = [0,1,2,3,4].map(i => {
+    const id = picks[i];
+    if(!id) return `<div class="slot"><span class="p">${i+1}</span>${['5','4','3','2','1'][i]} б.</div>`;
+    const v = VAR[id];
+    return `<div class="slot full"><span class="p">${i+1}</span><img class="${v.bg==='dark'?'dark':''}" src="${img(id)}" alt=""><div><b>№${v.work}${variantsOf(id)>1?v.label:''}</b></div>
+      <div class="ctl"><button data-up="${i}" title="Выше">▲</button><button data-down="${i}" title="Ниже">▼</button><button data-rm="${i}" title="Убрать">✕</button></div></div>`;
+  }).join('');
+  $('#bcount').textContent = `Выбрано ${picks.length} из 5`;
+  $('#send').disabled = picks.length !== 5;
+}
+$('#slots').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.rm!=null) picks.splice(+b.dataset.rm,1);
+  if(b.dataset.up!=null){ const i=+b.dataset.up; if(i>0) [picks[i-1],picks[i]]=[picks[i],picks[i-1]]; }
+  if(b.dataset.down!=null){ const i=+b.dataset.down; if(i<picks.length-1) [picks[i+1],picks[i]]=[picks[i],picks[i+1]]; }
+  save(); syncCards(); renderBallot();
+});
+
+/* ---------- work modal ---------- */
+let openN = null;
+function openWork(n){
+  openN = n; const w = DATA.works.find(x=>x.n===n);
+  $('#mWorkBody').innerHTML = `<div class="mhead"><span class="mono" style="color:var(--lime)">${w.variants.length>1?w.variants.length+' варианта':'1 вариант'}</span><h3>Работа ${w.n}</h3><p>${esc(w.desc)}</p></div>
+    <div class="big">${w.variants.map(v => `<div class="bigv"><div class="stage ${v.bg==='dark'?'dark':''}"><img src="${img(v.id)}" alt="" data-zoom="${v.id}" style="cursor:zoom-in"></div>
+      <div class="bar"><b>${w.variants.length>1?'Вариант '+v.label:'Логотип'}</b><button class="btn btn-lime pick" data-mpick="${v.id}" style="padding:9px 16px;font-size:14px"></button></div></div>`).join('')}</div>
+    ${w.gallery.length?`<div class="gal"><h4>Подача автора и мокапы</h4><div class="gi">${w.gallery.map(g=>`<img src="${img(g)}" data-zoom="${g}" alt="">`).join('')}</div></div>`:''}
+    ${w.pdf?`<div class="gal"><h4>Логобук автора (PDF)</h4><button class="btn btn-ghost" id="pdfBtn">Открыть логобук</button><div id="pdfPages" style="margin-top:14px"></div></div>`:''}`;
+  syncModal(); $('#mWork').classList.add('show'); document.body.style.overflow='hidden';
+  const pb = $('#pdfBtn'); if(pb) pb.addEventListener('click', () => loadPdf(n, pb));
+}
+function syncModal(){
+  $$('[data-mpick]').forEach(b => { const pos = picks.indexOf(b.dataset.mpick); b.classList.toggle('on', pos>=0); b.textContent = pos>=0 ? `✓ ${pos+1} место · убрать` : 'Выбрать'; });
+}
+$('#mWorkBody').addEventListener('click', e => {
+  const b = e.target.closest('[data-mpick]'); if(b){ toggle(b.dataset.mpick); return; }
+  const z = e.target.closest('[data-zoom]'); if(z){ $('#lbImg').src = img(z.dataset.zoom); $('#lb').classList.add('show'); }
+});
+const PDFCACHE = {};
+async function loadPdf(n, btn){
+  const box = $('#pdfPages');
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Загружаем логобук...';
+  try{
+    let data = PDFCACHE[n];
+    if(!data){ const j = await api({ action:'pdf', code:CODE, work:n }); if(!j.ok) throw 0; data = PDFCACHE[n] = j.data; }
+    const bin = atob(data), u8 = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u8[i]=bin.charCodeAt(i);
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf = await pdfjsLib.getDocument({ data:u8 }).promise;
+    box.innerHTML=''; btn.style.display='none';
+    for(let p=1;p<=pdf.numPages;p++){
+      if(openN!==n) return;
+      const page = await pdf.getPage(p), vp = page.getViewport({ scale: 1.6 });
+      const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height; box.appendChild(c);
+      await page.render({ canvasContext:c.getContext('2d'), viewport:vp }).promise;
+    }
+  }catch(e){ btn.disabled=false; btn.textContent='Не получилось загрузить, попробовать ещё раз'; }
+}
+
+/* ---------- send ---------- */
+$('#send').addEventListener('click', () => {
+  $('#mSendBody').innerHTML = `<div class="mhead"><h3>Отправить голос</h3><p>Проверь свой топ-5 и укажи, кто голосует.</p></div>
+    <div class="sumlist">${picks.map((id,i)=>{const v=VAR[id];return `<div><b>${i+1}</b><img class="${v.bg==='dark'?'dark':''}" src="${img(id)}" alt="">Работа ${v.work}${variantsOf(id)>1?' · вариант '+v.label:''}<span>${5-i} б.</span></div>`}).join('')}</div>
+    <form id="sendForm">
+      <input class="field" name="name" placeholder="ФИО" required value="${esc(ss.get('jury_name')||'')}">
+      <input class="field" name="phone" placeholder="Телефон, например +7 777 123 45 67" inputmode="tel" required value="${esc(ss.get('jury_phone')||'')}">
+      <button class="btn btn-lime" type="submit">Отправить голос</button>
+      <div class="err-t" id="sendErr"></div>
+    </form>`;
+  $('#mSend').classList.add('show'); document.body.style.overflow='hidden';
+  $('#sendForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = e.target, name = f.name.value.trim(), phone = f.phone.value.trim();
+    if(name.length<3){ $('#sendErr').textContent='Укажи ФИО'; return; }
+    if(phone.replace(/\D/g,'').length<10){ $('#sendErr').textContent='Укажи телефон полностью'; return; }
+    const b = f.querySelector('button'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Отправляем...';
+    try{
+      const j = await api({ action:'vote', code:CODE, name, phone, picks });
+      if(!j.ok){ $('#sendErr').textContent = ({closed:'Голосование уже закрыто', picks:'Выбери ровно 5 разных вариантов', who:'Проверь ФИО и телефон', bad_code:'Код больше не действует'})[j.error] || 'Ошибка, попробуй ещё раз'; b.disabled=false; b.textContent='Отправить голос'; return; }
+      ss.set('jury_name', name); ss.set('jury_phone', phone);
+      $('#mSendBody').innerHTML = `<div class="done"><div class="mark">✓</div><h3 style="font-size:28px;letter-spacing:-.03em">${j.updated?'Голос обновлён':'Голос принят'}</h3><p style="color:var(--muted);margin:10px 0 22px">Спасибо, ${esc(name.split(' ')[0])}! Если передумаешь, измени выбор и отправь снова с тем же телефоном: засчитается последний голос.</p><button class="btn btn-lime" data-close>Готово</button></div>`;
+    }catch(err){ $('#sendErr').textContent='Нет связи с сервером, попробуй ещё раз'; b.disabled=false; b.textContent='Отправить голос'; }
+  });
+});
+
+/* ---------- modals ---------- */
+function closeAll(){ $$('.modal').forEach(m=>m.classList.remove('show')); document.body.style.overflow=''; openN=null; }
+document.addEventListener('click', e => { if(e.target.closest('[data-close]') || e.target.classList.contains('modal')) closeAll(); });
+$('#lb').addEventListener('click', () => $('#lb').classList.remove('show'));
+document.addEventListener('keydown', e => { if(e.key==='Escape'){ if($('#lb').classList.contains('show')) $('#lb').classList.remove('show'); else closeAll(); } });
+})();
+</script>
+</body>
+</html>
