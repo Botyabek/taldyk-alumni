@@ -42,7 +42,7 @@ em{font-family:var(--serif);font-style:italic;font-weight:600}
 @keyframes sp{to{transform:rotate(360deg)}}
 
 /* app */
-#app{display:none;padding-bottom:180px}
+#app{display:none;padding-bottom:200px}
 header{position:sticky;top:0;z-index:30;background:rgba(27,29,40,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
 .brand{font-weight:800;letter-spacing:-.02em;font-size:17px}
@@ -80,22 +80,33 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .pick.on{background:var(--surface2);color:var(--lime);border:1px solid var(--lime)}
 
 /* ballot */
-.ballot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(27,29,40,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
-.ballot .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px}
-.slots{display:flex;gap:10px;flex:1;overflow-x:auto;padding-bottom:2px}
-.slot{flex:none;width:158px;height:84px;border-radius:16px;border:1px dashed rgba(255,255,255,.2);position:relative;display:flex;align-items:center;gap:8px;padding:8px;font-size:12px;color:var(--muted)}
-.slot .p{position:absolute;left:-6px;top:-8px;width:24px;height:24px;border-radius:50%;background:var(--surface2);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--text)}
-.slot.full{border-style:solid;border-color:rgba(200,241,53,.45);color:var(--text)}
-.slot.full .p{background:var(--lime);color:var(--navy);border:0}
-.slot img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:10px;padding:4px;flex:none}
-.slot img.dark{background:#14172A}
-.slot .ctl{display:flex;flex-direction:column;gap:2px;margin-left:auto}
-.slot .ctl button{width:22px;height:20px;border-radius:6px;background:rgba(255,255,255,.07);font-size:11px;line-height:1}
-.slot .ctl button:hover{background:rgba(255,255,255,.16)}
-.slot b{font-size:13px;white-space:nowrap}
-.slots{padding-top:10px;padding-left:8px}
+.ballot{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(27,29,40,.95);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.ballot .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:10px;flex:1;overflow-x:auto}
+.slot{position:relative;border-radius:16px;border:1px dashed rgba(255,255,255,.18);padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px;min-height:128px;background:rgba(255,255,255,.02);transition:border-color .2s,background .2s,transform .2s}
+.slot .hd{display:flex;align-items:baseline;justify-content:space-between;gap:6px}
+.slot .hd b{font-size:13px;font-weight:800;color:var(--muted)}
+.slot .hd span{font-size:11px;color:var(--muted)}
+.slot .ph{flex:1;display:grid;place-items:center;text-align:center;font-size:12px;color:rgba(164,167,182,.6)}
+.slot.full{border-style:solid;border-color:rgba(200,241,53,.35);background:var(--surface);cursor:grab}
+.slot.full:active{cursor:grabbing}
+.slot.full .hd b{color:var(--lime)}
+.slot.s1.full{border-color:var(--lime);background:linear-gradient(180deg,rgba(200,241,53,.09),var(--surface))}
+.slot .body{display:flex;align-items:center;gap:10px}
+.slot .lg{width:62px;height:62px;flex:none;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden;cursor:zoom-in;transition:transform .2s}
+.slot .lg:hover{transform:scale(1.06)}
+.slot .lg.dark{background:#14172A}
+.slot .lg img{max-width:88%;max-height:88%;object-fit:contain;pointer-events:none}
+.slot .nm{font-size:14px;font-weight:700;line-height:1.2}
+.slot .nm small{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-top:3px}
+.slot .rm{position:absolute;right:6px;top:6px;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);font-size:11px;line-height:1;display:grid;place-items:center;opacity:.7}
+.slot .rm:hover{opacity:1;background:var(--coral)}
+.slot.full .hd span{margin-right:24px}
+.slot.ghost{opacity:.35}
+.slot.chosen{transform:scale(1.03);box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .bmeta{flex:none;text-align:right}
 .bmeta small{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.hint{display:block;color:var(--muted);font-size:11px;margin-top:6px}
 
 /* modal */
 .modal{position:fixed;inset:0;z-index:60;background:rgba(10,11,18,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:18px}
@@ -132,7 +143,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 .done{text-align:center;padding:40px 30px}
 .done .mark{width:70px;height:70px;font-size:32px}
 
-.toast{position:fixed;left:50%;bottom:120px;z-index:90;transform:translate(-50%,40px);opacity:0;background:#fff;color:var(--navy);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.35s;pointer-events:none;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.toast{position:fixed;left:50%;bottom:175px;z-index:90;transform:translate(-50%,40px);opacity:0;background:#fff;color:var(--navy);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.35s;pointer-events:none;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .toast.show{transform:translate(-50%,0);opacity:1}
 
 @media (max-width:980px){.grid{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}}
@@ -141,8 +152,8 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
   .ballot .wrap{flex-direction:column;align-items:stretch;gap:10px}
   .bmeta{display:flex;align-items:center;justify-content:space-between;text-align:left}
   .bmeta small{margin:0}
-  .slot{width:146px;height:74px}.slot img{width:48px;height:48px}
-  #app{padding-bottom:220px}
+  .slots{grid-template-columns:repeat(5,150px)}
+  #app{padding-bottom:250px}
   .mhead,.big,.gal,.sub form,.sumlist{padding-left:18px;padding-right:18px}
 }
 </style>
@@ -185,7 +196,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 
   <div class="ballot"><div class="wrap">
     <div class="slots" id="slots"></div>
-    <div class="bmeta"><small id="bcount">Выбрано 0 из 5</small><button class="btn btn-lime" id="send" disabled>Отправить голос</button></div>
+    <div class="bmeta"><small id="bcount">Выбрано 0 из 5</small><button class="btn btn-lime" id="send" disabled>Отправить голос</button><span class="hint">Перетаскивай карточки,<br>чтобы поменять места</span></div>
   </div></div>
 </div>
 
@@ -195,6 +206,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script>
 (() => {
 const API = 'https://script.google.com/macros/s/AKfycbxLEflcvgmCFZbM9wiaSnfmd1VLx-8MW50Aga98Hn0x_KH_5t68vWH51tknll6rTgVoUw/exec';
@@ -283,23 +295,27 @@ const variantsOf = id => DATA.works.find(w=>w.n===VAR[id].work).variants.length;
 const save = () => ss.set('jury_picks', JSON.stringify(picks));
 
 /* ---------- ballot ---------- */
+const PTS = [5,4,3,2,1];
 function renderBallot(){
   $('#slots').innerHTML = [0,1,2,3,4].map(i => {
-    const id = picks[i];
-    if(!id) return `<div class="slot"><span class="p">${i+1}</span>${['5','4','3','2','1'][i]} б.</div>`;
-    const v = VAR[id];
-    return `<div class="slot full"><span class="p">${i+1}</span><img class="${v.bg==='dark'?'dark':''}" src="${img(id)}" alt=""><div><b>№${v.work}${variantsOf(id)>1?v.label:''}</b></div>
-      <div class="ctl"><button data-up="${i}" title="Выше">▲</button><button data-down="${i}" title="Ниже">▼</button><button data-rm="${i}" title="Убрать">✕</button></div></div>`;
+    const id = picks[i], hd = `<div class="hd"><b>${i+1} место</b><span>${PTS[i]} ${PTS[i]===1?'балл':PTS[i]<5?'балла':'баллов'}</span></div>`;
+    if(!id) return `<div class="slot s${i+1}">${hd}<div class="ph">Выбери работу</div></div>`;
+    const v = VAR[id], many = variantsOf(id)>1;
+    return `<div class="slot full s${i+1}" data-id="${id}">${hd}<button class="rm" data-rm="${id}" title="Убрать">✕</button>
+      <div class="body"><div class="lg ${v.bg==='dark'?'dark':''}" data-show="${v.work}" title="Открыть работу"><img src="${img(id)}" alt=""></div>
+      <div class="nm">Работа ${v.work}${many?'<small>вариант '+v.label+'</small>':''}</div></div></div>`;
   }).join('');
   $('#bcount').textContent = `Выбрано ${picks.length} из 5`;
   $('#send').disabled = picks.length !== 5;
 }
 $('#slots').addEventListener('click', e => {
-  const b = e.target.closest('button'); if(!b) return;
-  if(b.dataset.rm!=null) picks.splice(+b.dataset.rm,1);
-  if(b.dataset.up!=null){ const i=+b.dataset.up; if(i>0) [picks[i-1],picks[i]]=[picks[i],picks[i-1]]; }
-  if(b.dataset.down!=null){ const i=+b.dataset.down; if(i<picks.length-1) [picks[i+1],picks[i]]=[picks[i],picks[i+1]]; }
-  save(); syncCards(); renderBallot();
+  const r = e.target.closest('[data-rm]'); if(r){ picks.splice(picks.indexOf(r.dataset.rm),1); save(); syncCards(); renderBallot(); return; }
+  const o = e.target.closest('[data-show]'); if(o) openWork(o.dataset.show);
+});
+if(window.Sortable) Sortable.create($('#slots'), {
+  draggable:'.slot.full', filter:'.rm', preventOnFilter:false, animation:180, delay:120, delayOnTouchOnly:true,
+  ghostClass:'ghost', chosenClass:'chosen',
+  onEnd(){ picks = [...$('#slots').querySelectorAll('.slot.full')].map(el => el.dataset.id); save(); syncCards(); renderBallot(); toast('Места обновлены'); }
 });
 
 /* ---------- work modal ---------- */
