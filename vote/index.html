@@ -169,6 +169,7 @@ async function load(){
   try{
     const r = await fetch(API,{method:'POST',body:JSON.stringify({action:'final'})}); D = await r.json();
     if(!D.ok) throw 0;
+    D.finalists.forEach(f => { if(/Логобук/.test(f.desc)) f.desc = 'Автор подробно описал идею в своём логобуке: дерево тал как символ корней и роста сообщества.'; });
     F = D.finalists.slice();
     // случайный порядок, но один и тот же для одного человека
     let seed = +(ls.get('ta_seed') || 0); if(!seed){ seed = Math.floor(Math.random()*1e9)+1; ls.set('ta_seed', seed); }
