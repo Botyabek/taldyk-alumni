@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Голосование · Taldyk Alumni Logo Challenge</title>
+<meta property="og:title" content="Taldyk Alumni · Выбери логотип сообщества">
+<meta property="og:description" content="Финал конкурса логотипа: проголосуй за знак выпускников Талдыкорганского лицея">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1B1D28;--bg2:#222533;--surface:#262938;--surface2:#2E3243;--line:rgba(255,255,255,.09);--text:#F5F5F7;--muted:#A4A7B6;--lime:#C8F135;--coral:#FF6E5A;--navy:#14172A;--r:24px;--sans:'Onest',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;line-height:1.5;min-height:100vh;padding-bottom:120px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 520px at 50% -8%,rgba(139,108,255,.14),transparent 70%),radial-gradient(700px 500px at 0% 60%,rgba(200,241,53,.05),transparent 70%)}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input,select{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px;position:relative}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+em{font-family:var(--serif);font-style:italic;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,opacity .2s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-lime{background:var(--lime);color:var(--navy)}
+.btn-ghost{border:1px solid rgba(255,255,255,.2)}
+.btn-ghost:hover{background:rgba(255,255,255,.06)}
+.field{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:14px 16px;color:var(--text);font-size:16px;outline:none}
+.field:focus{border-color:var(--lime)}
+select.field option{background:var(--bg2)}
+.err{color:var(--coral);font-size:14px;min-height:20px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.brand small{display:block;color:var(--muted);font-weight:500;font-size:12px;letter-spacing:0}
+.lang{display:flex;gap:2px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px}
+.lang button{padding:7px 11px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted)}
+.lang button.on{background:var(--lime);color:var(--navy)}
+.hero{padding:44px 0 30px;text-align:center}
+.hero h1{font-size:clamp(36px,6vw,74px);line-height:1;letter-spacing:-.045em;margin:14px 0 16px}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto;font-size:17px}
+.steps{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.steps span{font-size:13px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);color:#D5D6DF}
+.steps b{color:var(--lime)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card.sel{border-color:var(--lime);box-shadow:0 0 0 4px rgba(200,241,53,.15)}
+.stage{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;cursor:zoom-in}
+.stage.dark{background:var(--navy)}
+.stage img{max-width:84%;max-height:84%;object-fit:contain}
+.tag{position:absolute;left:12px;top:12px;background:rgba(20,23,42,.88);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
+.check{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--navy);display:none;place-items:center;font-weight:900}
+.card.sel .check{display:grid;animation:pop .35s cubic-bezier(.2,.9,.25,1.4)}
+@keyframes pop{from{transform:scale(.5)}to{transform:none}}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cb p{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cb .row{display:flex;gap:8px;margin-top:auto}
+.cb .btn{padding:10px 14px;font-size:14px;flex:1}
+.cb .btn.on{background:var(--surface2);color:var(--lime);border:1px solid var(--lime)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(27,29,40,.95);backdrop-filter:blur(16px);border-top:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.pick{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:var(--muted);font-size:14px}
+.pick .lg{width:52px;height:52px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.pick .lg.dark{background:var(--navy)}
+.pick .lg img{max-width:86%;max-height:86%;object-fit:contain}
+.pick b{color:var(--text);font-size:15px}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,11,18,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.show{display:flex}
+.mbox{background:var(--bg2);border:1px solid var(--line);border-radius:26px;width:100%;max-width:900px;max-height:92vh;overflow:auto;position:relative}
+.mbox.small{max-width:440px}
+.mclose{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);font-size:18px;z-index:2}
+.mh{padding:24px 26px 0}
+.mh h3{font-size:28px;letter-spacing:-.03em}
+.mh p{color:#D5D6DF;margin-top:10px;font-size:15px}
+.big{margin:20px 26px 0;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#fff;display:grid;place-items:center}
+.big.dark{background:var(--navy)}
+.big img{max-width:80%;max-height:88%;object-fit:contain}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:16px 26px 0}
+.gal img{width:100%;border-radius:12px;background:#fff;display:block}
+.mf{padding:20px 26px 26px;display:flex;gap:10px;flex-wrap:wrap}
+form{display:grid;gap:12px;padding:18px 26px 26px}
+.chosen{display:flex;align-items:center;gap:12px;margin:16px 26px 0;background:var(--surface);border-radius:16px;padding:10px 12px}
+.chosen .lg{width:56px;height:56px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.chosen .lg.dark{background:var(--navy)}
+.chosen .lg img{max-width:86%;max-height:86%;object-fit:contain}
+.done{text-align:center;padding:40px 28px}
+.done .m{width:70px;height:70px;border-radius:22px;background:var(--lime);color:var(--navy);display:grid;place-items:center;margin:0 auto 18px;font-size:32px;font-weight:800}
+.note{color:var(--muted);font-size:12px}
+.state{text-align:center;color:var(--muted);padding:60px 0}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--lime);border-radius:50%;animation:sp 1s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:100px;z-index:90;transform:translate(-50%,30px);opacity:0;background:#fff;color:var(--navy);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.35s;pointer-events:none}
+.toast.show{transform:translate(-50%,0);opacity:1}
+@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.wrap{padding:0 14px}.grid{gap:10px}.cb{padding:10px 10px 12px}.cb p{display:none}.cb .row{flex-direction:column}.cb .btn{padding:9px 10px;font-size:13px}.tag{font-size:11px;left:8px;top:8px}.pick .lg{width:44px;height:44px}.big{aspect-ratio:1/1}.mh,.gal,.mf,form{padding-left:18px;padding-right:18px}.big,.chosen{margin-left:18px;margin-right:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="/"><span>Taldyk Alumni<small data-t="sub">Финал конкурса логотипа</small></span></a>
+  <div class="lang" id="lang"><button data-l="kk">ҚАЗ</button><button data-l="ru">РУС</button></div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="mono" style="color:var(--lime)" data-t="kicker">Logo Challenge 2026 · Финал</span>
+    <h1 data-t="h1">Выбери знак <em>Taldyk Alumni</em></h1>
+    <p data-t="lead">Жюри выбрало финалистов из 14 работ. Теперь слово за выпускниками: проголосуй за логотип, который станет лицом нашего сообщества.</p>
+    <div class="steps"><span data-t="s1"><b>1</b> Посмотри работы</span><span data-t="s2"><b>2</b> Выбери одну</span><span data-t="s3"><b>3</b> Укажи имя и телефон</span></div>
+  </section>
+  <div class="grid" id="grid"><div class="state" style="grid-column:1/-1"><span class="spin"></span><span data-t="loading">Загружаем финалистов...</span></div></div>
+</main>
+
+<div class="bar"><div class="wrap">
+  <div class="pick" id="pick"><span data-t="none">Выбери логотип, который нравится больше всего</span></div>
+  <button class="btn btn-lime" id="go" disabled data-t="go">Проголосовать</button>
+</div></div>
+
+<div class="modal" id="mView"><div class="mbox"><button class="mclose" data-close>✕</button><div id="mViewBody"></div></div></div>
+<div class="modal" id="mVote"><div class="mbox small"><button class="mclose" data-close>✕</button><div id="mVoteBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+const API = 'https://script.google.com/macros/s/AKfycbxLEflcvgmCFZbM9wiaSnfmd1VLx-8MW50Aga98Hn0x_KH_5t68vWH51tknll6rTgVoUw/exec';
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls = { get(k){ try{return localStorage.getItem(k)}catch(e){return null} }, set(k,v){ try{localStorage.setItem(k,v)}catch(e){} } };
+let lang = ls.get('ta_lang') || 'ru', D = null, F = [], pick = ls.get('ta_vote_pick') || null;
+const TX = {
+  sub:['Финал конкурса логотипа','Логотип байқауының финалы'],
+  kicker:['Logo Challenge 2026 · Финал','Logo Challenge 2026 · Финал'],
+  h1:['Выбери знак <em>Taldyk Alumni</em>','<em>Taldyk Alumni</em> белгісін таңда'],
+  lead:['Жюри выбрало финалистов из 14 работ. Теперь слово за выпускниками: проголосуй за логотип, который станет лицом нашего сообщества.','Қазылар 14 жұмыстың ішінен финалистерді таңдады. Енді кезек түлектерде: қауымдастығымыздың бет-бейнесі болатын логотипке дауыс бер.'],
+  s1:['<b>1</b> Посмотри работы','<b>1</b> Жұмыстарды қара'], s2:['<b>2</b> Выбери одну','<b>2</b> Біреуін таңда'], s3:['<b>3</b> Укажи имя и телефон','<b>3</b> Атың мен телефоныңды жаз'],
+  loading:['Загружаем финалистов...','Финалистер жүктелуде...'],
+  none:['Выбери логотип, который нравится больше всего','Ең ұнаған логотипті таңда'],
+  go:['Проголосовать','Дауыс беру'],
+  work:['Работа','Жұмыс'], variant:['вариант','нұсқа'],
+  choose:['Выбрать','Таңдау'], chosen:['✓ Твой выбор','✓ Сенің таңдауың'], more:['Подробнее','Толығырақ'],
+  mine:['Твой выбор:','Сенің таңдауың:'],
+  voteFor:['Голосую за этот','Осыған дауыс беремін'],
+  mock:['Подача автора и мокапы','Автордың ұсынысы мен мокаптары'],
+  vTitle:['Твой голос','Сенің дауысың'], vLead:['Один голос с одного номера. Передумаешь - проголосуй снова с тем же номером, засчитается последний.','Бір нөмірден бір дауыс. Ойың өзгерсе, сол нөмірмен қайта дауыс бер, соңғысы есептеледі.'],
+  name:['Имя и фамилия','Аты-жөні'], year:['Год выпуска','Бітірген жылы'], phone:['Телефон / WhatsApp','Телефон / WhatsApp'],
+  send:['Отправить голос','Дауысты жіберу'], sending:['Отправляем...','Жіберіліп жатыр...'],
+  thanks:['Голос принят!','Дауысың қабылданды!'], upd:['Голос обновлён!','Дауысың жаңартылды!'],
+  thanksT:['Спасибо! Итоги объявим в Instagram @taldycom. Поделись ссылкой с одноклассниками.','Рақмет! Қорытындыны Instagram @taldycom парақшасында жариялаймыз. Сілтемені сыныптастарыңмен бөліс.'],
+  ok:['Готово','Дайын'], share:['Скопировать ссылку','Сілтемені көшіру'], copied:['Ссылка скопирована','Сілтеме көшірілді'],
+  errWho:['Проверь имя, год выпуска и телефон','Аты-жөнің, жылың мен телефоныңды тексер'], errNet:['Нет связи, попробуй ещё раз','Байланыс жоқ, қайта көр'],
+  closed:['Голосование завершено. Спасибо всем!','Дауыс беру аяқталды. Барлығына рақмет!'], load:['Не получилось загрузить. Обнови страницу.','Жүктелмеді. Бетті жаңарт.'],
+  priv:['Телефон нужен только чтобы один человек голосовал один раз. Его никто не увидит.','Телефон бір адам бір рет дауыс беруі үшін ғана керек. Оны ешкім көрмейді.']
+};
+const t = k => TX[k][lang==='kk'?1:0];
+function toast(m){ const e=$('#toast'); e.textContent=m; e.classList.add('show'); clearTimeout(e._t); e._t=setTimeout(()=>e.classList.remove('show'),2400); }
+function applyLang(){
+  document.documentElement.lang = lang==='kk'?'kk':'ru';
+  $$('[data-t]').forEach(el => el.innerHTML = t(el.dataset.t));
+  $$('#lang button').forEach(b => b.classList.toggle('on', b.dataset.l===lang));
+  if(D) { render(); renderBar(); }
+}
+$$('#lang button').forEach(b => b.addEventListener('click', () => { lang=b.dataset.l; ls.set('ta_lang',lang); applyLang(); }));
+applyLang();
+
+const label = f => `${t('work')} ${f.work}${f.many?' · '+f.label:''}`;
+const img = id => D.images[id];
+
+async function load(){
+  try{
+    const r = await fetch(API,{method:'POST',body:JSON.stringify({action:'final'})}); D = await r.json();
+    if(!D.ok) throw 0;
+    F = D.finalists.slice();
+    // случайный порядок, но один и тот же для одного человека
+    let seed = +(ls.get('ta_seed') || 0); if(!seed){ seed = Math.floor(Math.random()*1e9)+1; ls.set('ta_seed', seed); }
+    const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+    for(let i=F.length-1;i>0;i--){ const j=Math.floor(rnd()*(i+1)); [F[i],F[j]]=[F[j],F[i]]; }
+    if(pick && !F.some(f=>f.id===pick)) pick = null;
+    render(); renderBar();
+    if(!D.open){ $('#go').disabled = true; toast(t('closed')); }
+  }catch(e){ $('#grid').innerHTML = `<div class="state" style="grid-column:1/-1">${t('load')}</div>`; }
+}
+function render(){
+  $('#grid').innerHTML = F.map(f => `<article class="card ${pick===f.id?'sel':''}" data-id="${f.id}">
+    <div class="stage ${f.bg==='dark'?'dark':''}" data-view="${f.id}"><img src="${img(f.id)}" alt="${esc(label(f))}"><span class="tag">${label(f)}</span><span class="check">✓</span></div>
+    <div class="cb"><p>${esc(f.desc)}</p><div class="row">
+      <button class="btn ${pick===f.id?'on':'btn-lime'}" data-pick="${f.id}">${pick===f.id?t('chosen'):t('choose')}</button>
+      <button class="btn btn-ghost" data-view="${f.id}">${t('more')}</button></div></div></article>`).join('');
+}
+function renderBar(){
+  const f = F.find(x=>x.id===pick);
+  $('#pick').innerHTML = f ? `<div class="lg ${f.bg==='dark'?'dark':''}"><img src="${img(f.id)}" alt=""></div><div>${t('mine')}<br><b>${label(f)}</b></div>` : `<span>${t('none')}</span>`;
+  $('#go').disabled = !f || (D && !D.open);
+}
+function choose(id){ pick = id; ls.set('ta_vote_pick', id); render(); renderBar(); }
+$('#grid').addEventListener('click', e => {
+  const p = e.target.closest('[data-pick]'); if(p){ choose(p.dataset.pick); return; }
+  const v = e.target.closest('[data-view]'); if(v) view(v.dataset.view);
+});
+function view(id){
+  const f = F.find(x=>x.id===id);
+  $('#mViewBody').innerHTML = `<div class="mh"><h3>${label(f)}</h3><p>${esc(f.desc)}</p></div>
+    <div class="big ${f.bg==='dark'?'dark':''}"><img src="${img(id)}" alt=""></div>
+    ${f.gallery.length?`<div class="mh" style="padding-top:18px"><span class="mono" style="color:var(--muted)">${t('mock')}</span></div><div class="gal">${f.gallery.map(g=>`<img src="${img(g)}" alt="">`).join('')}</div>`:''}
+    <div class="mf"><button class="btn btn-lime" id="vf">${t('voteFor')}</button></div>`;
+  $('#vf').addEventListener('click', () => { choose(id); close(); });
+  open('#mView');
+}
+function open(s){ $(s).classList.add('show'); document.body.style.overflow='hidden'; }
+function close(){ $$('.modal').forEach(m=>m.classList.remove('show')); document.body.style.overflow=''; }
+document.addEventListener('click', e => { if(e.target.closest('[data-close]') || e.target.classList.contains('modal')) close(); });
+document.addEventListener('keydown', e => { if(e.key==='Escape') close(); });
+
+$('#go').addEventListener('click', () => {
+  const f = F.find(x=>x.id===pick); if(!f) return;
+  const ys = []; for(let y=2026;y>=1996;y--) ys.push(`<option value="${y}" ${ls.get('ta_year')==y?'selected':''}>${y}</option>`);
+  $('#mVoteBody').innerHTML = `<div class="mh"><h3>${t('vTitle')}</h3><p>${t('vLead')}</p></div>
+    <div class="chosen"><div class="lg ${f.bg==='dark'?'dark':''}"><img src="${img(f.id)}" alt=""></div><b>${label(f)}</b></div>
+    <form id="vform"><input class="field" name="name" placeholder="${t('name')}" value="${esc(ls.get('ta_name')||'')}" required>
+      <select class="field" name="year" required><option value="">${t('year')}</option>${ys.join('')}</select>
+      <input class="field" name="phone" placeholder="${t('phone')}" inputmode="tel" value="${esc(ls.get('ta_phone')||'')}" required>
+      <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0" aria-hidden="true">
+      <span class="note">${t('priv')}</span>
+      <button class="btn btn-lime" type="submit">${t('send')}</button><div class="err" id="verr"></div></form>`;
+  open('#mVote');
+  $('#vform').addEventListener('submit', async e => {
+    e.preventDefault(); const fm = e.target;
+    const name = fm.name.value.trim(), year = fm.year.value, phone = fm.phone.value.trim();
+    if(name.length<3 || !year || phone.replace(/\D/g,'').length<10){ $('#verr').textContent = t('errWho'); return; }
+    const b = fm.querySelector('button'); b.disabled = true; b.innerHTML = `<span class="spin"></span>${t('sending')}`;
+    try{
+      const j = await fetch(API,{method:'POST',body:JSON.stringify({action:'pvote',name,year,phone,pick,website:fm.website.value})}).then(r=>r.json());
+      if(!j.ok){ $('#verr').textContent = j.error==='closed'?t('closed'):j.error==='who'?t('errWho'):t('errNet'); b.disabled=false; b.textContent=t('send'); return; }
+      ls.set('ta_name',name); ls.set('ta_year',year); ls.set('ta_phone',phone);
+      $('#mVoteBody').innerHTML = `<div class="done"><div class="m">✓</div><h3 style="font-size:28px;letter-spacing:-.03em">${j.updated?t('upd'):t('thanks')}</h3>
+        <p style="color:var(--muted);margin:10px 0 22px">${t('thanksT')}</p>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn btn-ghost" id="share">${t('share')}</button><button class="btn btn-lime" data-close>${t('ok')}</button></div></div>`;
+      $('#share').addEventListener('click', async () => { try{ await navigator.clipboard.writeText(location.origin+'/vote'); toast(t('copied')); }catch(e){} });
+    }catch(err){ $('#verr').textContent = t('errNet'); b.disabled=false; b.textContent=t('send'); }
+  });
+});
+load();
+})();
+</script>
+</body>
+</html>

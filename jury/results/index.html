@@ -96,7 +96,9 @@ td img.dark{background:var(--navy)}
     </div>
   </div>
   <div class="kpis" id="kpis"></div>
-  <h2>Топ-5 для голосования выпускников</h2>
+  <h2>Финал: жюри 50% + выпускники 50%</h2>
+  <div id="pub"></div>
+  <h2>Топ по оценке жюри</h2>
   <div class="podium" id="podium"></div>
   <h2>Полный рейтинг вариантов</h2>
   <div id="table"></div>
@@ -129,7 +131,15 @@ $('#showA').addEventListener('change', render);
 
 const lbl = r => 'Работа '+r.work+(R.ranking.filter(x=>x.work===r.work).length>1?' · '+r.label:'');
 const im = (id,bg) => `<img class="${bg==='dark'?'dark':''}" src="${R.images[id]}" alt="">`;
+function renderPub(){
+  const P = R.pub; if(!P){ $('#pub').innerHTML=''; return; }
+  const A = $('#showA').checked, V = {}; R.ranking.forEach(r=>V[r.id]=r);
+  const yrs = Object.entries(P.years).sort((a,b)=>b[0]-a[0]).map(([y,n])=>`${y}: ${n}`).join(' · ');
+  $('#pub').innerHTML = `<div class="kpis" style="margin-bottom:14px"><div class="kpi"><b>${P.total}</b><span>голосов выпускников ${R.pubOpen?'· идёт':'· закрыто'}</span></div><div class="kpi" style="grid-column:span 3"><span>По годам выпуска</span><div style="font-size:13px;margin-top:6px">${yrs||'пока нет'}</div></div></div>
+  <table><thead><tr><th>#</th><th></th><th>Финалист</th><th>Жюри</th><th>Выпускники</th><th>Итог</th></tr></thead><tbody>${P.list.map((x,i)=>{const r=V[x.id];return `<tr class="${i===0&&P.total?'top5':''}"><td>${i+1}</td><td>${im(x.id,r.bg)}</td><td><b>${lbl(r)}</b>${A?`<div class="auth">${esc(R.authors[r.work]||'')}</div>`:''}</td><td>${x.juryPoints} б · ${x.juryShare.toFixed(1)}%</td><td>${x.votes} гол · ${x.publicShare.toFixed(1)}%</td><td><b>${x.final.toFixed(1)}%</b><div class="barw" style="margin-top:4px"><div class="bar" style="width:${Math.min(100,x.final*2)}%"></div></div></td></tr>`}).join('')}</tbody></table>`;
+}
 function render(){
+  renderPub();
   const A = $('#showA').checked, rk = R.ranking, J = R.jurors, max = Math.max(1, ...rk.map(r=>r.points));
   const works = new Set(rk.map(r=>r.work)).size;
   $('#kpis').innerHTML = [
