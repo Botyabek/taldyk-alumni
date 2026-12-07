@@ -47,13 +47,13 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 .card.sel{border-color:var(--lime);box-shadow:0 0 0 4px rgba(200,241,53,.15)}
 .stage{position:relative;aspect-ratio:1/1;background:#fff;display:grid;place-items:center;cursor:zoom-in}
 .stage.dark{background:var(--navy)}
-.stage img{max-width:84%;max-height:84%;object-fit:contain}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:9%}
 .tag{position:absolute;left:12px;top:12px;background:rgba(20,23,42,.88);color:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700}
 .check{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--lime);color:var(--navy);display:none;place-items:center;font-weight:900}
 .card.sel .check{display:grid;animation:pop .35s cubic-bezier(.2,.9,.25,1.4)}
 @keyframes pop{from{transform:scale(.5)}to{transform:none}}
 .cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
-.cb p{color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.cb p{cursor:pointer;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .cb .row{display:flex;gap:8px;margin-top:auto}
 .cb .btn{padding:10px 14px;font-size:14px;flex:1}
 .cb .btn.on{background:var(--surface2);color:var(--lime);border:1px solid var(--lime)}
@@ -71,10 +71,10 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;paddi
 .mclose{position:sticky;top:12px;float:right;margin:12px 12px 0 0;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.08);font-size:18px;z-index:2}
 .mh{padding:24px 26px 0}
 .mh h3{font-size:28px;letter-spacing:-.03em}
-.mh p{color:#D5D6DF;margin-top:10px;font-size:15px}
-.big{margin:20px 26px 0;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#fff;display:grid;place-items:center}
+.mh p{color:#D5D6DF;margin-top:10px;font-size:15px;line-height:1.6;white-space:pre-line}
+.big{position:relative;margin:20px 26px 0;border-radius:20px;overflow:hidden;height:min(62vh,560px);background:#fff}
 .big.dark{background:var(--navy)}
-.big img{max-width:80%;max-height:88%;object-fit:contain}
+.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:5%}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:16px 26px 0}
 .gal img{width:100%;border-radius:12px;background:#fff;display:block}
 .mf{padding:20px 26px 26px;display:flex;gap:10px;flex-wrap:wrap}
@@ -92,7 +92,7 @@ form{display:grid;gap:12px;padding:18px 26px 26px}
 .toast{position:fixed;left:50%;bottom:100px;z-index:90;transform:translate(-50%,30px);opacity:0;background:#fff;color:var(--navy);padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:.35s;pointer-events:none}
 .toast.show{transform:translate(-50%,0);opacity:1}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.wrap{padding:0 14px}.grid{gap:10px}.cb{padding:10px 10px 12px}.cb p{display:none}.cb .row{flex-direction:column}.cb .btn{padding:9px 10px;font-size:13px}.tag{font-size:11px;left:8px;top:8px}.pick .lg{width:44px;height:44px}.big{aspect-ratio:1/1}.mh,.gal,.mf,form{padding-left:18px;padding-right:18px}.big,.chosen{margin-left:18px;margin-right:18px}}
+@media (max-width:560px){.wrap{padding:0 14px}.grid{gap:10px}.cb{padding:10px 10px 12px}.cb p{display:none}.cb .row{flex-direction:column}.cb .btn{padding:9px 10px;font-size:13px}.tag{font-size:11px;left:8px;top:8px}.pick .lg{width:44px;height:44px}.big{height:auto;aspect-ratio:1/1}.mh,.gal,.mf,form{padding-left:18px;padding-right:18px}.big,.chosen{margin-left:18px;margin-right:18px}}
 </style>
 </head>
 <body>
@@ -141,6 +141,7 @@ const TX = {
   mine:['Твой выбор:','Сенің таңдауың:'],
   voteFor:['Голосую за этот','Осыған дауыс беремін'],
   mock:['Подача автора и мокапы','Автордың ұсынысы мен мокаптары'],
+  idea:['Идея автора','Автордың идеясы'],
   vTitle:['Твой голос','Сенің дауысың'], vLead:['Один голос с одного номера. Передумаешь - проголосуй снова с тем же номером, засчитается последний.','Бір нөмірден бір дауыс. Ойың өзгерсе, сол нөмірмен қайта дауыс бер, соңғысы есептеледі.'],
   name:['Имя и фамилия','Аты-жөні'], year:['Год выпуска','Бітірген жылы'], phone:['Телефон / WhatsApp','Телефон / WhatsApp'],
   send:['Отправить голос','Дауысты жіберу'], sending:['Отправляем...','Жіберіліп жатыр...'],
@@ -162,6 +163,8 @@ function applyLang(){
 $$('#lang button').forEach(b => b.addEventListener('click', () => { lang=b.dataset.l; ls.set('ta_lang',lang); applyLang(); }));
 applyLang();
 
+const DESC = {"03A": ["Сочетание герба Талдыкоргана, ивы (тал) и шаңырақа. Тал - корень названия города, шаңырақ - общий дом. Круглая печать с надписью «Taldyk Alumni · Түлектер қауымдастығы».", "Талдықорғанның гербі, тал мен шаңырақтың қосындысы. Тал - қала атауының түбірі, шаңырақ - ортақ үй. «Taldyk Alumni · Түлектер қауымдастығы» жазуы бар дөңгелек мөр."], "01A": ["«Дорога к лицею». Тень стелы на талдыкорганском кольце превращается в дорогу и ведёт к ступеням лицея. Знакомый городской ориентир напоминает о месте, где прошли пять лет, - их символизируют пять золотых окон на фасаде. Круглая форма повторяет кольцо, а надпись KTL ALUMNI TALDYKORGAN сохраняет имя, под которым выпускники помнят свой лицей.", "«Лицейге апаратын жол». Талдықорған айналымындағы стеланың көлеңкесі жолға айналып, лицейдің баспалдағына апарады. Таныс қала белгісі бес жыл өткен жерді еске салады - оны қасбеттегі бес алтын терезе бейнелейді. Дөңгелек пішін айналымды қайталайды, ал KTL ALUMNI TALDYKORGAN жазуы түлектер еске алатын лицей атауын сақтайды."], "05A": ["Золотой знак на тёмно-синем фоне объединяет шаңырақ - общий дом и единство выпускников, тал с глубокими корнями - название города и связь поколений, и извилистые линии рек Жетісу - жизненные пути, разошедшиеся во все стороны. Надпись «TALDYK ALUMNI» по нижней дуге и чистые линии без лишних эффектов.", "Қою көк фондағы алтын түсті белгі: ортақ үй мен бірлікті бейнелейтін шаңырақ, қала атауы мен ұрпақ сабақтастығын меңзейтін терең тамырлы тал ағашы және әр тарапқа тараған өмір жолдарын суреттейтін Жетісу өзендерінің ирек сызықтары. Төменгі доғадағы «TALDYK ALUMNI» жазуы мен артық эффектісіз таза сызықтар."], "09A": ["«Бір тамыр - жеті жол»: один корень, семь дорог.\n\nДерево - символ рода и преемственности, а тал - корень самого названия Талдыкорган. Семь главных ветвей - семь рек Жетісу: один исток и много дорог, выпускники разъехались по миру, но начали в одном месте. Маленькие ветви растут из больших - связь старших и младших выпусков, наставничество. Корни уходят в воду: лицей - исток, из которого всё растёт. Ствол и боковые ветви складываются в букву Т - Талдыкорган, она видна со второго взгляда. Крона замыкается в круг - единство и общий дом, как шаңырақ.\n\nЗнак сделан по опросу 15 выпускников (1997-2026): братство, дерево, минимализм, зелёный цвет. Цвета: Bottle Green и сливочный Butter. Читается от 16 px и подходит для вышивки.", "«Бір тамыр - жеті жол».\n\nАғаш - ру мен сабақтастықтың белгісі, ал тал - Талдықорған атауының түбірі. Жеті негізгі бұтақ - Жетісудың жеті өзені: бір бастау, көп жол, түлектер әлемге тарады, бірақ бір жерден бастады. Кіші бұтақтар үлкендерінен өседі - аға және іні түлектердің байланысы, тәлімгерлік. Тамырлар суға кетеді: лицей - бәрі өсетін бастау. Діні мен бүйір бұтақтары Т әрпін құрайды - Талдықорған. Жапырақтар шеңберге тұйықталады - бірлік пен ортақ үй, шаңырақ сияқты.\n\nБелгі 15 түлектің (1997-2026) сауалнамасы бойынша жасалды: бауырластық, ағаш, минимализм, жасыл түс. Түстері: Bottle Green және сары-ақ Butter. 16 px-тен оқылады, кестелеуге жарайды."], "11A": ["Единство символов: ветви ивы перетекают в семь линий рек Жетісу под сводом шаңырақа. Лаконичный одноцветный знак, читается на значке 2 см и подходит для вышивки на кепках и худи.", "Символдардың бірлігі: тал бұтақтары шаңырақ күмбезінің астында Жетісудың жеті өзеніне ұласады. Бір түсті қарапайым белгі, 2 см значокта оқылады, кепка мен худиге кестелеуге жарайды."], "11C": ["Геометрия корней и роста: переосмысление прежнего логотипа сообщества. Ствол дерева расходится на ветви-дороги и образует круг общего дома. Контрастный чёрно-белый знак.", "Тамыр мен өсудің геометриясы: қауымдастықтың бұрынғы логотипін қайта ойластыру. Ағаш діні бұтақ-жолдарға тарап, ортақ үйдің шеңберін құрайды. Қарама-қарсы ақ-қара белгі."], "06A": ["«Общие корни. Единое движение. Общее будущее». 7SU - Жеті су, Семиречье, родной регион. Горы - амбиции и стремление к вершинам. Река в форме буквы S - движение, энергия и связь поколений. Шаңырақ - единство и общий дом независимо от года выпуска. Наклон букв вперёд - динамика и стремление к будущему.\n\nСлоган: «Бір тамыр. Бір рух. Бір болашақ.»", "«Ортақ тамыр. Біртұтас қозғалыс. Ортақ болашақ». 7SU - Жеті су, туған өлке. Таулар - мақсат пен биікке ұмтылыс. S әрпі пішіндегі өзен - қозғалыс, қуат және ұрпақ байланысы. Шаңырақ - бітірген жылына қарамастан бірлік пен ортақ үй. Алға еңкейген әріптер - серпін мен болашаққа ұмтылыс.\n\nҰраны: «Бір тамыр. Бір рух. Бір болашақ.»"], "10A": ["Горы и озеро - образ Жетісу, родного края, где стоит наш лицей. Круглая эмблема с надписью «Taldyk Alumni».", "Тау мен көл - лицейіміз тұрған туған өлке Жетісудың бейнесі. «Taldyk Alumni» жазуы бар дөңгелек эмблема."]};
+const dsc = f => DESC[f.id] ? DESC[f.id][lang==='kk'?1:0] : f.desc;
 const label = f => `${t('work')} ${f.work}${f.many?' · '+f.label:''}`;
 const img = id => D.images[id];
 
@@ -169,7 +172,6 @@ async function load(){
   try{
     const r = await fetch(API,{method:'POST',body:JSON.stringify({action:'final'})}); D = await r.json();
     if(!D.ok) throw 0;
-    D.finalists.forEach(f => { if(/Логобук/.test(f.desc)) f.desc = 'Автор подробно описал идею в своём логобуке: дерево тал как символ корней и роста сообщества.'; });
     F = D.finalists.slice();
     // случайный порядок, но один и тот же для одного человека
     let seed = +(ls.get('ta_seed') || 0); if(!seed){ seed = Math.floor(Math.random()*1e9)+1; ls.set('ta_seed', seed); }
@@ -183,7 +185,7 @@ async function load(){
 function render(){
   $('#grid').innerHTML = F.map(f => `<article class="card ${pick===f.id?'sel':''}" data-id="${f.id}">
     <div class="stage ${f.bg==='dark'?'dark':''}" data-view="${f.id}"><img src="${img(f.id)}" alt="${esc(label(f))}"><span class="tag">${label(f)}</span><span class="check">✓</span></div>
-    <div class="cb"><p>${esc(f.desc)}</p><div class="row">
+    <div class="cb"><p data-view="${f.id}">${esc(dsc(f))}</p><div class="row">
       <button class="btn ${pick===f.id?'on':'btn-lime'}" data-pick="${f.id}">${pick===f.id?t('chosen'):t('choose')}</button>
       <button class="btn btn-ghost" data-view="${f.id}">${t('more')}</button></div></div></article>`).join('');
 }
@@ -199,9 +201,10 @@ $('#grid').addEventListener('click', e => {
 });
 function view(id){
   const f = F.find(x=>x.id===id);
-  $('#mViewBody').innerHTML = `<div class="mh"><h3>${label(f)}</h3><p>${esc(f.desc)}</p></div>
+  $('#mViewBody').innerHTML = `<div class="mh"><h3>${label(f)}</h3></div>
     <div class="big ${f.bg==='dark'?'dark':''}"><img src="${img(id)}" alt=""></div>
     ${f.gallery.length?`<div class="mh" style="padding-top:18px"><span class="mono" style="color:var(--muted)">${t('mock')}</span></div><div class="gal">${f.gallery.map(g=>`<img src="${img(g)}" alt="">`).join('')}</div>`:''}
+    <div class="mh"><span class="mono" style="color:var(--lime)">${t('idea')}</span><p>${esc(dsc(f))}</p></div>
     <div class="mf"><button class="btn btn-lime" id="vf">${t('voteFor')}</button></div>`;
   $('#vf').addEventListener('click', () => { choose(id); close(); });
   open('#mView');
